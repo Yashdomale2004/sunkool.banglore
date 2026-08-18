@@ -822,7 +822,7 @@ export default function PunePage() {
             <div>
               <Eyebrow color="white">SUNKOOL Nano-Ceramic Technology</Eyebrow>
               <SectionHeading>
-                More Than Just
+                <span className="text-sun">More Than Just</span>
                 <br />
                 Dark Glass.
               </SectionHeading>
