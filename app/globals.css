@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: var(--font-inter-tight), "Segoe UI", sans-serif;
+  --font-sans: var(--font-inter), "Segoe UI", sans-serif;
+
+  --color-void: #000;
+  --color-black: #000;
+  --color-carbon: #0b0d0f;
+  --color-carbon-2: #121519;
+  --color-ash: #353b44;
+  --color-fog: #8a93a0;
+  --color-silver: silver;
+  --color-silver-soft: #d8d8d8;
+  --color-sun: #f6b11a;
+  --color-titanium: #f6b11a;
+  --color-kool: #58a7e8;
+  --color-electric: #58a7e8;
+  --color-glow: #7dd3ff;
+  --color-heat: #ff7a1f;
+
+  --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  * {
+    border-color: color-mix(in oklab, var(--color-silver) 12%, transparent);
+  }
+
+  html {
+    scrollbar-width: thin;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--color-void);
+    color: var(--color-silver-soft);
+    font-family: var(--font-sans);
+  }
+}
+
+@layer components {
+  .container-lux {
+    width: 100%;
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  @media (min-width: 640px) {
+    .container-lux {
+      width: min(90vw, 1280px);
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+
+  .headline {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    font-weight: 800;
+    line-height: 0.95;
+  }
+
+  .eyebrow {
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .text-gradient-silver {
+    color: transparent;
+    background: linear-gradient(#fff 0%, silver 55%, #6b6b6b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .text-gradient-electric {
+    color: transparent;
+    background: linear-gradient(120deg, #7dd3ff 0%, #58a7e8 45%, #2f6ea8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .text-gradient-sun {
+    color: transparent;
+    background: linear-gradient(120deg, #ffd479 0%, #f6b11a 45%, #b8720a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .skip-link {
+    z-index: 100;
+    background: var(--color-electric);
+    color: #000;
+    transition: transform 0.2s var(--ease-lux);
+    border-radius: 9999px;
+    padding: 0.625rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  .focus-ring {
+    outline: none;
+  }
+}
+
+/* Premium dark card system for stat/product boxes — shared by every
+   .glow-card (cursor-tracked spotlight) and .reveal-card (CSS-only) usage.
+   Left unlayered on purpose so it wins over Tailwind's utility-layer
+   background/border classes on the same elements without !important. */
+.glow-card,
+.reveal-card {
+  position: relative;
+  background: linear-gradient(180deg, #111111 0%, #050505 100%);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 28px -20px rgba(0, 0, 0, 0.7);
+  transition:
+    transform 0.35s ease-out,
+    border-color 0.35s ease-out,
+    box-shadow 0.35s ease-out,
+    background 0.35s ease-out;
+}
+
+.glow-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    220px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.08),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease-out;
+  pointer-events: none;
+}
+
+.glow-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.glow-card:hover,
+.reveal-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.28);
+  background: linear-gradient(180deg, #161616 0%, #070707 100%);
+  box-shadow:
+    0 18px 40px -22px rgba(0, 0, 0, 0.85),
+    0 0 26px -8px rgba(255, 255, 255, 0.14);
+}
+
+.glow-card:hover::before {
+  opacity: 1;
+}
+
+/* Icon inside a .glow-card / .reveal-card — scales up slightly when the card is hovered */
+.glow-card-icon,
+.reveal-card-icon {
+  display: inline-flex;
+  transition: transform 0.35s ease-out;
+}
+
+.glow-card:hover .glow-card-icon,
+.reveal-card:hover .reveal-card-icon {
+  transform: scale(1.1);
+}
+
+/* Programmatic hover-sync state (e.g. a layer row highlighting its
+   corresponding sheet in the stack visual), applied without a direct
+   cursor on the element itself. */
+.glow-card-active {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  box-shadow:
+    0 14px 34px -20px rgba(0, 0, 0, 0.85),
+    0 0 26px -8px rgba(255, 255, 255, 0.14);
+}
+
+.glow-card-active::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow-card,
+  .glow-card::before,
+  .glow-card-icon,
+  .reveal-card,
+  .reveal-card-icon {
+    transition: none;
+  }
+}
+
