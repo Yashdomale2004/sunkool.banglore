@@ -7,7 +7,7 @@ export default function FaqAccordion({
 }: {
   items: { q: string; a: string }[];
 }) {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
     <div className="reveal-stagger mt-8 divide-y divide-white/10 border-t border-white/10">
@@ -19,9 +19,9 @@ export default function FaqAccordion({
               type="button"
               onClick={() => setOpenIndex(isOpen ? null : index)}
               aria-expanded={isOpen}
-              className="flex w-full items-center justify-between gap-6 py-6 text-left"
+              className="flex w-full items-center justify-between gap-4 py-5 text-left sm:gap-6 sm:py-6"
             >
-              <h3 className="text-gradient-silver font-display text-lg font-semibold sm:text-xl">
+              <h3 className="text-gradient-silver font-display text-[16px] font-semibold sm:text-xl">
                 {item.q}
               </h3>
               <span
@@ -38,7 +38,7 @@ export default function FaqAccordion({
               style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
             >
               <div className="min-h-0">
-                <p className="pb-6 text-base leading-relaxed text-silver-soft sm:text-lg">
+                <p className="pb-5 text-[15px] leading-relaxed text-silver-soft sm:pb-6 sm:text-lg">
                   {item.a}
                 </p>
               </div>

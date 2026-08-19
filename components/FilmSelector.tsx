@@ -40,7 +40,7 @@ function SunRays({ cx, cy, r = 4, rayLen = 3 }: { cx: number; cy: number; r?: nu
 }
 
 function FeatureIcon({ icon }: { icon: (typeof featureIcons)[number]["icon"] }) {
-  const common = { width: 24, height: 24, viewBox: "0 0 24 24", fill: "none" } as const;
+  const common = { width: 24, height: 24, viewBox: "0 0 24 24", fill: "none", "aria-hidden": true } as const;
   switch (icon) {
     case "sun":
       return (
@@ -113,51 +113,55 @@ export default function FilmSelector({ films }: { films: Film[] }) {
         })}
       </div>
 
-      <div className="mt-6 grid gap-6 rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8 lg:grid-cols-[13fr_12fr] lg:items-start lg:gap-12">
-        <div>
-          <h3 className="-mt-[3px] text-gradient-silver font-display text-2xl font-bold leading-none sm:text-3xl">
-            {active.name}
-          </h3>
-          <p className="mt-2 text-[15px] leading-relaxed text-silver-soft sm:text-base">
-            {active.tagline}
-          </p>
+      <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
+        <h3 className="-mt-[3px] text-gradient-silver font-display text-2xl font-bold leading-none sm:text-3xl">
+          {active.name}
+        </h3>
+        <p className="mt-2 max-w-[640px] text-[15px] leading-relaxed text-silver-soft sm:text-base">
+          {active.tagline}
+        </p>
 
-          <dl className="reveal-stagger mt-6 grid grid-cols-2 gap-4 sm:gap-6">
-            {[
-              { label: "Visible Light Transmission (VLT)", value: active.vlt },
-              { label: "Total Solar Energy Rejected (TSER)", value: active.tser },
-              { label: "Infrared Rejection (IR)", value: active.ir },
-              { label: "UV Rejection", value: active.uv },
-            ].map((spec, index) => (
+        <div className="reveal-stagger mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+          {(
+            [
+              { type: "spec", label: "Visible Light Transmission (VLT)", value: active.vlt },
+              { type: "spec", label: "Infrared Rejection (IR)", value: active.ir },
+              { type: "icon", label: "High Heat Rejection", icon: "sun" },
+              { type: "icon", label: "No Signal Interference", icon: "signal" },
+              { type: "spec", label: "Total Solar Energy Rejected (TSER)", value: active.tser },
+              { type: "spec", label: "UV Rejection", value: active.uv },
+              { type: "icon", label: "High UV Protection", icon: "shield" },
+              { type: "icon", label: "Enhanced Clarity", icon: "eye" },
+            ] as const
+          ).map((card, index) =>
+            card.type === "spec" ? (
               <GlowCard
-                key={spec.label}
+                key={card.label}
                 cornerGlow
-                className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-4 text-center"
+                className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-5"
               >
-                <dt className="text-xs uppercase tracking-wide text-fog">{spec.label}</dt>
-                <dd className="mt-2 text-gradient-electric font-display text-2xl font-extrabold">
-                  <StatReveal value={spec.value} index={index} />
-                </dd>
+                <div className="flex w-full flex-col items-center justify-center text-center">
+                  <p className="w-full text-xs uppercase tracking-wide text-fog">{card.label}</p>
+                  <p className="mt-2 w-full text-gradient-electric font-display text-2xl font-extrabold">
+                    <StatReveal value={card.value} index={index} />
+                  </p>
+                </div>
               </GlowCard>
-            ))}
-          </dl>
-        </div>
-
-        <div className="reveal-stagger grid grid-cols-2 gap-4 sm:gap-5">
-          {featureIcons.map((feature) => (
-            <GlowCard
-              key={feature.label}
-              cornerGlow
-              className="rounded-2xl border border-white/10 bg-white/[0.03] p-4"
-            >
-              <span className="glow-card-icon text-kool">
-                <FeatureIcon icon={feature.icon} />
-              </span>
-              <p className="mt-3 text-[15px] font-medium leading-snug text-silver-soft sm:text-base">
-                {feature.label}
-              </p>
-            </GlowCard>
-          ))}
+            ) : (
+              <GlowCard
+                key={card.label}
+                cornerGlow
+                className="flex flex-col justify-center rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-5"
+              >
+                <span className="glow-card-icon text-kool">
+                  <FeatureIcon icon={card.icon} />
+                </span>
+                <p className="mt-3 text-[15px] font-medium leading-snug text-white sm:text-base">
+                  {card.label}
+                </p>
+              </GlowCard>
+            )
+          )}
         </div>
       </div>
     </div>

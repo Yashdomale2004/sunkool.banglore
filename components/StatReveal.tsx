@@ -6,6 +6,12 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const COUNTER_DURATION_MS = 600;
+
+function easeOutCubic(t: number) {
+  return 1 - Math.pow(1 - t, 3);
+}
+
 type Part =
   | { type: "text"; text: string }
   | { type: "number"; target: number; decimals: number; text: string };
@@ -34,10 +40,12 @@ export default function StatReveal({
   value,
   className = "",
   index = 0,
+  from,
 }: {
   value: string;
   className?: string;
   index?: number;
+  from?: number;
 }) {
   const containerRef = useRef<HTMLSpanElement>(null);
   const numberRefs = useRef<(HTMLSpanElement | null)[]>([]);
@@ -49,14 +57,15 @@ export default function StatReveal({
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion) return;
 
-    const stagger = index * 0.08;
     const parts = tokenize(value);
     const hasNumbers = parts.some((part) => part.type === "number");
+
+    let rafId: number | null = null;
 
     const ctx = gsap.context(() => {
       const scrollTrigger = {
         trigger: container,
-        start: "top 88%",
+        start: "top 65%",
         toggleActions: "play none none none",
         once: true,
       };
@@ -65,10 +74,20 @@ export default function StatReveal({
         gsap.fromTo(
           container,
           { opacity: 0, y: 10 },
-          { opacity: 1, y: 0, duration: 0.5, delay: stagger, ease: "power2.out", scrollTrigger }
+          { opacity: 1, y: 0, duration: 0.5, ease: "power2.out", scrollTrigger }
         );
         return;
       }
+
+      // Collect every number in this value (a stat can read e.g. "99-100%",
+      // two numbers) and fade each digit in with GSAP — unchanged from
+      // before, this is just the entrance pop, not the counter itself.
+      const counters: {
+        el: HTMLSpanElement;
+        start: number;
+        target: number;
+        decimals: number;
+      }[] = [];
 
       let numberIndex = -1;
       parts.forEach((part) => {
@@ -77,32 +96,67 @@ export default function StatReveal({
         const el = numberRefs.current[numberIndex];
         if (!el) return;
 
-        const offset = Math.min(8, Math.max(3, Math.round(part.target * 0.05)));
-        const start = Math.max(0, part.target - offset);
-        const proxy = { val: start };
+        let start: number;
+        if (numberIndex === 0 && from !== undefined) {
+          start = from;
+        } else {
+          const offset = Math.min(8, Math.max(3, Math.round(part.target * 0.05)));
+          start = Math.max(0, part.target - offset);
+        }
         el.textContent = start.toFixed(part.decimals);
+        counters.push({ el, start, target: part.target, decimals: part.decimals });
 
         gsap.fromTo(
           el,
           { opacity: 0, scale: 0.85 },
-          { opacity: 1, scale: 1, duration: 0.4, delay: stagger, ease: "power2.out", scrollTrigger }
+          { opacity: 1, scale: 1, duration: 0.25, ease: "power2.out", scrollTrigger }
         );
+      });
 
-        gsap.to(proxy, {
-          val: part.target,
-          duration: 0.45,
-          delay: stagger,
-          ease: "power2.out",
-          onUpdate: () => {
-            el.textContent = proxy.val.toFixed(part.decimals);
-          },
-          scrollTrigger,
-        });
+      // The count-up itself: one requestAnimationFrame loop, started the
+      // instant this stat enters the viewport, driving every number in it
+      // to its target over a fixed 600ms with no per-counter stagger.
+      ScrollTrigger.create({
+        trigger: container,
+        start: "top 65%",
+        once: true,
+        onEnter: () => {
+          const startTime = performance.now();
+
+          const tick = (now: number) => {
+            const elapsed = now - startTime;
+            const t = Math.min(1, elapsed / COUNTER_DURATION_MS);
+            const eased = easeOutCubic(t);
+
+            for (const counter of counters) {
+              const current = counter.start + (counter.target - counter.start) * eased;
+              counter.el.textContent = current.toFixed(counter.decimals);
+            }
+
+            if (t < 1) {
+              rafId = requestAnimationFrame(tick);
+              return;
+            }
+
+            rafId = null;
+            if (process.env.NODE_ENV !== "production") {
+              const finishedIn = performance.now() - startTime;
+              if (finishedIn >= 700) {
+                console.warn(`[StatReveal] counter took ${finishedIn.toFixed(1)}ms (expected <700ms)`);
+              }
+            }
+          };
+
+          rafId = requestAnimationFrame(tick);
+        },
       });
     }, container);
 
-    return () => ctx.revert();
-  }, [value, index]);
+    return () => {
+      ctx.revert();
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
+  }, [value, from]);
 
   const parts = tokenize(value);
   let numberIndex = -1;

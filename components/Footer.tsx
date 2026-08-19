@@ -19,7 +19,7 @@ export default function Footer() {
           </Link>
           <p className="mt-4 text-[15px] leading-relaxed text-silver-soft sm:text-base">
             SUNKOOL nano-ceramic window films help reduce cabin heat, block UV rays and
-            cut glare on Pune&rsquo;s roads &mdash; without compromising visibility.
+            cut glare on Indian roads &mdash; without compromising visibility.
           </p>
         </div>
 

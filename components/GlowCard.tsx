@@ -44,6 +44,7 @@ export default function GlowCard({
         <span
           aria-hidden="true"
           className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[rgba(125,211,255,0.55)] opacity-40 blur-3xl transition-opacity duration-500 ease-out group-hover:opacity-80"
+          style={{ position: "absolute" }}
         />
       )}
       {children}

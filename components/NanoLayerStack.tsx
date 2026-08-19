@@ -26,9 +26,15 @@ export default function NanoLayerStack({
     if (prefersReducedMotion || !containerRef.current) return;
 
     const ctx = gsap.context(() => {
+      // Below `sm` the card sits flush against the container's mobile
+      // padding, so the entrance x-offset used at wider widths would push it
+      // past the viewport edge mid-animation — drop it to a vertical-only
+      // reveal there instead of risking horizontal overflow.
+      const canOffsetX = window.matchMedia("(min-width: 640px)").matches;
+
       gsap.fromTo(
         containerRef.current,
-        { opacity: 0, y: 32, x: 24 },
+        { opacity: 0, y: 32, x: canOffsetX ? 24 : 0 },
         {
           opacity: 1,
           y: 0,
@@ -55,14 +61,14 @@ export default function NanoLayerStack({
   return (
     <div
       ref={containerRef}
-      className={`relative flex min-h-[360px] w-full items-center justify-center overflow-hidden rounded-3xl border border-white/10 bg-black p-8 sm:min-h-[440px] sm:p-12 lg:h-full lg:p-16 ${className}`}
+      className={`relative flex min-h-[300px] w-full items-center justify-center overflow-hidden rounded-3xl border border-white/10 bg-black p-4 sm:min-h-[560px] sm:p-8 lg:h-full lg:min-h-[640px] lg:p-10 ${className}`}
     >
-      <div className="relative h-full max-h-[520px] w-full max-w-[560px]">
+      <div className="relative h-full max-h-[760px] w-full max-w-[820px]">
         <Image
           src="/images/layer.png"
           alt={alt}
           fill
-          sizes="(min-width: 1024px) 45vw, 90vw"
+          sizes="(min-width: 1024px) 57vw, 95vw"
           className="object-contain"
           priority={false}
         />
