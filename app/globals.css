@@ -114,10 +114,16 @@
   }
 
   /* ---------- hero (ported verbatim from the Nagpur design-system master) ---------- */
+  /* The section's height is locked to the hero photo's own aspect ratio
+     (1942x809) rather than the viewport, so object-fit: cover has nothing
+     left to crop — the box and the image are always the same shape, at any
+     width. max-height only guards the rare very-short/very-wide window
+     where that height would exceed the viewport. */
   .city-hero {
     width: 100%;
-    height: calc(100vh - var(--header-height, 80px));
-    height: calc(100svh - var(--header-height, 80px));
+    aspect-ratio: 1942 / 809;
+    max-height: calc(100vh - var(--header-height, 80px));
+    max-height: calc(100svh - var(--header-height, 80px));
     position: relative;
     overflow: hidden;
   }
@@ -127,7 +133,7 @@
   }
   .city-hero-image {
     object-fit: cover;
-    object-position: center 22%;
+    object-position: center;
   }
   .city-hero::after {
     content: "";
@@ -167,18 +173,18 @@
   }
   @media (max-width: 767px) {
     .city-hero {
+      aspect-ratio: auto;
       height: auto;
       min-height: auto;
+      overflow: visible;
     }
     .city-hero-media {
       width: 100%;
-      height: clamp(360px, 48svh, 470px);
+      aspect-ratio: 1942 / 809;
+      height: auto;
       position: relative;
       inset: auto;
       overflow: hidden;
-    }
-    .city-hero-image {
-      object-position: 52% center;
     }
     .city-hero::after {
       content: none;
@@ -201,32 +207,23 @@
       left: auto;
       transform: none;
     }
-    /* .hero-headline below anchors its absolute positioning here — without
-       `position: relative`, it falls back to the next positioned ancestor
-       (.city-hero) and "top: -96px" pushes it above the section's own
-       overflow:hidden edge, clipping the heading out of view entirely.
-       `width: 100%` matters too: .hero-reveal is a flex item of
+    /* `width: 100%` matters here: .hero-reveal is a flex item of
        .city-hero-content, which has align-items:center — without an
        explicit width it shrinks to fit its in-flow content (.hero-subtext,
        capped at max-width: 34rem = 544px), making it wider than a narrow
        phone viewport and overflowing both edges once centered. */
     .city-hero .hero-reveal {
-      position: relative;
       width: 100%;
     }
-    /* Positioned (not negative-margin) so it overlaps only the image above it
-       and never reduces the section's contributed height in normal flow. */
+    /* The photo is no longer cropped down to a short overlay strip (see
+       .city-hero-media above), so the headline sits in normal flow right
+       below it instead of being pulled up to overlap the image. */
     .city-hero .hero-headline {
-      position: absolute;
-      top: -96px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 2;
       text-align: center;
       text-wrap: balance;
       width: calc(100% - 40px);
       max-width: calc(100% - 40px);
-      margin: 0;
+      margin: 20px auto 0;
     }
     .city-hero .hero-subtext {
       text-align: center;
@@ -249,15 +246,6 @@
       padding-bottom: max(40px, calc(env(safe-area-inset-bottom, 0px) + 24px));
     }
   }
-  /* .hero-headline's absolute positioning above resolves against .hero-reveal
-     (the nearest transformed ancestor). Keep that transform present even
-     under reduced motion so the containing block stays consistent. */
-  @media (max-width: 767px) and (prefers-reduced-motion: reduce) {
-    .city-hero .hero-reveal {
-      transform: translateY(0) !important;
-    }
-  }
-
   /* ---------- section backgrounds (ported from Nagpur) ---------- */
   .city-heat-section {
     isolation: isolate;
@@ -711,17 +699,17 @@
 @media (max-width: 767px) {
   .specification-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: 128px;
-    row-gap: 12px;
-    column-gap: 12px;
+    grid-auto-rows: 96px;
+    row-gap: 8px;
+    column-gap: 10px;
   }
 
   .specification-card {
     width: 100%;
-    height: 128px !important;
-    min-height: 128px !important;
-    max-height: 128px !important;
-    padding: 14px !important;
+    height: 96px !important;
+    min-height: 96px !important;
+    max-height: 96px !important;
+    padding: 10px !important;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;

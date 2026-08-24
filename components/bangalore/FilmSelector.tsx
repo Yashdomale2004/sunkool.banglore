@@ -63,7 +63,7 @@ export default function FilmSelector() {
         <div className="specification-grid reveal-stagger mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:auto-rows-[96px] lg:items-start">
           <GlowCard className="specification-card order-3 lg:order-none box-border flex h-auto min-h-0 max-h-none w-full flex-col lg:self-start rounded-xl border border-white/10 bg-white/[0.03] px-[18px] pb-[14px] pt-0 lg:h-[96px]! lg:min-h-[96px]! lg:max-h-[96px]!">
             <div className="card-content">
-              <p className="max-w-full text-balance text-[11px] uppercase leading-[1.1] tracking-[0.04em] text-fog">
+              <p className="w-full text-balance text-[11px] uppercase leading-[1.1] tracking-[0.04em] text-fog">
                 Visible Light Transmission (VLT)
               </p>
               <StatNumber target={active.vlt} suffix="%" ariaLabel={`${active.vlt} percent`} className="text-[22px] font-extrabold leading-none sm:text-[24px]" />
@@ -71,7 +71,7 @@ export default function FilmSelector() {
           </GlowCard>
           <GlowCard className="specification-card order-4 lg:order-none box-border flex h-auto min-h-0 max-h-none w-full flex-col lg:self-start rounded-xl border border-white/10 bg-white/[0.03] px-[18px] py-[14px] lg:h-[96px]! lg:min-h-[96px]! lg:max-h-[96px]!">
             <div className="card-content">
-              <p className="max-w-full text-balance text-[11px] uppercase leading-[1.35] tracking-[0.04em] text-fog">
+              <p className="w-full text-balance text-[11px] uppercase leading-[1.35] tracking-[0.04em] text-fog">
                 Total Solar Energy Rejected (TSER)
               </p>
               <StatNumber target={active.tser} suffix="%" ariaLabel={`${active.tser} percent`} className="text-[22px] font-extrabold leading-none sm:text-[24px]" />
@@ -82,7 +82,7 @@ export default function FilmSelector() {
               <span className="glow-card-icon text-kool">
                 <IconHeatThermo size={22} />
               </span>
-              <p className="text-[14px] font-medium leading-snug text-white sm:text-[15px]">High Heat Rejection</p>
+              <p className="w-full text-[14px] font-medium leading-snug text-white sm:text-[15px]">High Heat Rejection</p>
             </div>
           </GlowCard>
           <GlowCard className="specification-card order-6 lg:order-none box-border flex h-auto min-h-0 max-h-none w-full flex-col lg:self-start rounded-xl border border-white/10 bg-white/[0.03] px-[18px] py-[14px] lg:h-[96px]! lg:min-h-[96px]! lg:max-h-[96px]!">
@@ -90,13 +90,13 @@ export default function FilmSelector() {
               <span className="glow-card-icon text-kool">
                 <IconUVShield size={22} />
               </span>
-              <p className="text-[14px] font-medium leading-snug text-white sm:text-[15px]">High UV Protection</p>
+              <p className="w-full text-[14px] font-medium leading-snug text-white sm:text-[15px]">High UV Protection</p>
             </div>
           </GlowCard>
 
           <GlowCard className="specification-card order-1 lg:order-none box-border flex h-auto min-h-0 max-h-none w-full flex-col lg:self-start rounded-xl border border-white/10 bg-white/[0.03] px-[18px] py-[14px] lg:h-[96px]! lg:min-h-[96px]! lg:max-h-[96px]!">
             <div className="card-content">
-              <p className="max-w-full text-balance text-[11px] uppercase leading-[1.35] tracking-[0.04em] text-fog">
+              <p className="w-full text-balance text-[11px] uppercase leading-[1.35] tracking-[0.04em] text-fog">
                 Infrared Rejection (IR)
               </p>
               <StatNumber target={active.ir} suffix="%" ariaLabel={`${active.ir} percent`} className="text-[22px] font-extrabold leading-none sm:text-[24px]" />
@@ -104,7 +104,7 @@ export default function FilmSelector() {
           </GlowCard>
           <GlowCard className="specification-card order-2 lg:order-none box-border flex h-auto min-h-0 max-h-none w-full flex-col lg:self-start rounded-xl border border-white/10 bg-white/[0.03] px-[18px] py-[14px] lg:h-[96px]! lg:min-h-[96px]! lg:max-h-[96px]!">
             <div className="card-content">
-              <p className="max-w-full text-balance text-[11px] uppercase leading-[1.35] tracking-[0.04em] text-fog">
+              <p className="w-full text-balance text-[11px] uppercase leading-[1.35] tracking-[0.04em] text-fog">
                 UV Rejection
               </p>
               <StatNumber target={active.uv} suffix="%" ariaLabel={`${active.uv} percent`} className="text-[22px] font-extrabold leading-none sm:text-[24px]" />
@@ -115,7 +115,7 @@ export default function FilmSelector() {
               <span className="glow-card-icon text-kool">
                 <IconSignalBars size={22} />
               </span>
-              <p className="text-[14px] font-medium leading-snug text-white sm:text-[15px]">No Signal Interference</p>
+              <p className="w-full text-[14px] font-medium leading-snug text-white sm:text-[15px]">No Signal Interference</p>
             </div>
           </GlowCard>
           <GlowCard className="specification-card order-8 lg:order-none box-border flex h-auto min-h-0 max-h-none w-full flex-col lg:self-start rounded-xl border border-white/10 bg-white/[0.03] px-[18px] py-[14px] lg:h-[96px]! lg:min-h-[96px]! lg:max-h-[96px]!">
@@ -123,7 +123,7 @@ export default function FilmSelector() {
               <span className="glow-card-icon text-kool">
                 <IconEye size={22} />
               </span>
-              <p className="text-[14px] font-medium leading-snug text-white sm:text-[15px]">Enhanced Clarity</p>
+              <p className="w-full text-[14px] font-medium leading-snug text-white sm:text-[15px]">Enhanced Clarity</p>
             </div>
           </GlowCard>
         </div>
