@@ -9,7 +9,6 @@ export default function Hero() {
           alt="Family driving with SUNKOOL window film tinted windows in Banglore"
           fill
           priority
-          unoptimized
           sizes="100vw"
           className="city-hero-image reveal-image"
         />
